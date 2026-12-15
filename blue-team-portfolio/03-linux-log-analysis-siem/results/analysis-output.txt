@@ -1,0 +1,9 @@
+IP              Fails  Users  Max/10m  First     Last      Detection
+203.0.113.50    180    12     76       02:14:00  02:37:54  BURST
+198.51.100.23   64     4      4        09:00:19  12:09:06  LOW-AND-SLOW
+192.0.2.77      22     1      22       14:03:00  14:10:00  BURST
+
+Possible compromise (success after repeated failures from same IP):
+  ALERT 14:10:25 user=svc-drawings ip=192.0.2.77 prior_failures=22
+
+Wrote results/offenders.csv

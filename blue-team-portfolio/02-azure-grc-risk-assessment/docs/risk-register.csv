@@ -1,0 +1,13 @@
+ID,Risk,Asset,Likelihood,Impact,Score,Rating,NIST CSF,Treatment,Owner,Target,Status
+R-01,Ransomware delivered by phishing halts office and plant,Entire environment,4,5,20,Critical,PR.AT / RS.MA,"Mitigate: EDR, email filtering, MFA, tested offline backups, user training",Provider + Owner,30 days,Open
+R-02,File server on unsupported Windows Server 2012 R2,FS01,4,4,16,High,ID.AM / PR.PS,"Mitigate: migrate to supported OS; isolate until done",Provider,90 days,Open
+R-03,Flat network: office can reach crane PLC and CNC machines,Plant OT,3,5,15,High,PR.IR,"Mitigate: VLAN/firewall segmentation, allow-list jump host",Provider,60 days,Open
+R-04,Backups never test-restored and reachable with domain credentials,Backup NAS/cloud,3,5,15,High,PR.DS / RC.RP,"Mitigate: immutable copy, separate credentials, quarterly restore test",Provider,30 days,Open
+R-05,No MFA on VPN, M365 admins or remote access,Identity,4,4,16,High,PR.AA,"Mitigate: Conditional Access MFA, number matching, block legacy auth",Provider,14 days,Open
+R-06,Business email compromise / fake steel supplier invoices,Finance,3,4,12,Medium,PR.AT,"Mitigate: call-back verification for bank changes, dual approval",Controller,30 days,Open
+R-07,Vendor remote-support tools on CNC machines unmanaged,CNC / HMI,3,4,12,Medium,GV.SC,"Mitigate: broker vendor access via jump host with approval and logging",Provider,60 days,Open
+R-08,No central logging or alerting,All systems,4,3,12,Medium,DE.CM,"Mitigate: Defender for Endpoint/Sentinel or lightweight SIEM, alert on key events",Provider,60 days,Open
+R-09,Shared and stale accounts,Active Directory,4,3,12,Medium,PR.AA,"Mitigate: named accounts, quarterly review (Project 1)",Provider,30 days,In progress
+R-10,No incident response plan or contacts,Organization,3,4,12,Medium,RS.MA / GV.RR,"Mitigate: 2-page IR plan, call tree, insurer and counsel contacts",Owner + Provider,45 days,Open
+R-11,Laptops used by estimators not encrypted,Endpoints,2,3,6,Low,PR.DS,"Mitigate: BitLocker via policy",Provider,45 days,Open
+R-12,Azure backup storage account allows broad network access,Azure Storage,2,4,8,Medium,PR.DS,"Mitigate: disable public access, private endpoint or IP allow-list, enable soft delete",Provider,21 days,Open

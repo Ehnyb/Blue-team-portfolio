@@ -1,0 +1,38 @@
+# SIMULATED OUTPUT: fictional environment, Nmap format. Illustrative only.
+# Command (IT hosts): nmap -sV -sC -p- -T4 192.168.50.10-30 -oA scans/02-service-scan
+
+Nmap scan report for dc01.kudzuridge.local (192.168.50.10)
+PORT     STATE SERVICE       VERSION
+53/tcp   open  domain
+88/tcp   open  kerberos-sec
+135/tcp  open  msrpc         Microsoft Windows RPC
+389/tcp  open  ldap          Microsoft Windows Active Directory LDAP
+445/tcp  open  microsoft-ds
+3389/tcp open  ms-wbt-server Microsoft Terminal Services
+Service Info: Host: DC01; OS: Windows Server 2016
+
+Nmap scan report for fs01.kudzuridge.local (192.168.50.11)
+PORT     STATE SERVICE       VERSION
+135/tcp  open  msrpc         Microsoft Windows RPC
+445/tcp  open  microsoft-ds
+3389/tcp open  ms-wbt-server Microsoft Terminal Services
+| smb-protocols: SMBv1 enabled (NT LM 0.12), SMBv2/3 enabled
+| smb2-security-mode: message signing enabled but not required
+Service Info: OS: Windows Server 2012 R2 (end of support)
+
+Nmap scan report for erp01.kudzuridge.local (192.168.50.12)
+PORT     STATE SERVICE  VERSION
+443/tcp  open  ssl/http Microsoft IIS httpd 10.0
+1433/tcp open  ms-sql-s Microsoft SQL Server 2016 13.00.x
+3389/tcp open  ms-wbt-server
+
+Nmap scan report for prn01.kudzuridge.local (192.168.50.20)
+PORT     STATE SERVICE
+80/tcp   open  http
+9100/tcp open  jetdirect
+UDP 161/udp open snmp   (community string "public" accepted)
+
+Nmap scan report for sftp01.kudzuridge.local (192.168.50.30)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.9 (Ubuntu Linux; protocol 2.0)
+| ssh-auth-methods: publickey, password

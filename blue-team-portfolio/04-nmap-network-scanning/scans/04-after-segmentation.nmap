@@ -1,0 +1,8 @@
+# SIMULATED OUTPUT: re-scan after plant VLAN + firewall rules were applied. Illustrative only.
+# From OFFICE subnet:
+# Command: nmap -sn 192.168.60.0/24 && nmap -Pn -p 502,3389,5900 192.168.60.10-12
+Nmap done: 256 IP addresses (0 hosts up)
+All scanned ports on 192.168.60.10-12 are filtered
+# From the JUMP HOST (192.168.50.40, the only allowed source):
+3389/tcp open  ms-wbt-server   (cnc-01)
+502/tcp  open  mbap            (plc-crane, allowed only from jump host and the SCADA engineering workstation)

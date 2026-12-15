@@ -1,0 +1,18 @@
+# SIMULATED OUTPUT: fictional environment, Nmap format. Illustrative only.
+# OT hosts scanned during a maintenance window with owner approval, low rate and no aggressive scripts:
+# Command: nmap -sT -T2 -Pn -p 22,23,80,102,443,445,502,3389,5900,44818 192.168.60.10-12 -oA scans/03-ot-safe-scan
+
+Nmap scan report for cnc-01 (192.168.60.10)
+PORT     STATE SERVICE
+445/tcp  open  microsoft-ds
+3389/tcp open  ms-wbt-server
+
+Nmap scan report for plc-crane (192.168.60.11)
+PORT    STATE SERVICE
+80/tcp  open  http        (embedded web interface)
+502/tcp open  mbap        (Modbus/TCP, no authentication by design)
+
+Nmap scan report for hmi-plasma (192.168.60.12)
+PORT     STATE SERVICE
+80/tcp   open  http
+5900/tcp open  vnc         (VNC protocol 3.8; security types: None)

@@ -1,0 +1,13 @@
+# SIMULATED OUTPUT: fictional environment (Kudzu Ridge Steel Co.), written in Nmap format for portfolio analysis.
+# Command: nmap -sn 192.168.50.0/24 192.168.60.0/24 -oA scans/01-host-discovery
+Nmap scan report for fw01.kudzuridge.local (192.168.50.1)
+Nmap scan report for dc01.kudzuridge.local (192.168.50.10)
+Nmap scan report for fs01.kudzuridge.local (192.168.50.11)
+Nmap scan report for erp01.kudzuridge.local (192.168.50.12)
+Nmap scan report for prn01.kudzuridge.local (192.168.50.20)
+Nmap scan report for sftp01.kudzuridge.local (192.168.50.30)
+Nmap scan report for cnc-01 (192.168.60.10)
+Nmap scan report for plc-crane (192.168.60.11)
+Nmap scan report for hmi-plasma (192.168.60.12)
+Nmap done: 512 IP addresses (9 hosts up) scanned
+# Observation: scanning from the OFFICE subnet reached all three PLANT hosts (192.168.60.0/24). No segmentation.

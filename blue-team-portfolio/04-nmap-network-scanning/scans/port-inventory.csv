@@ -1,0 +1,9 @@
+Host,IP,Zone,Port,Service,Finding,Severity,Recommendation
+fs01,192.168.50.11,Office,445,SMB,SMBv1 enabled; signing not required; Windows Server 2012 R2 end of support,High,Disable SMBv1; require signing; migrate to supported OS
+erp01,192.168.50.12,Office,1433,MS SQL,SQL Server reachable from whole LAN,Medium,Restrict to ERP app server only via firewall
+prn01,192.168.50.20,Office,161/udp,SNMP,Default community string public,Medium,Change to SNMPv3 or disable; restrict management
+sftp01,192.168.50.30,DMZ,22,SSH,Internet-facing with password auth enabled,High,Keys only; allow-list sources (see Project 3)
+dc01,192.168.50.10,Office,3389,RDP,RDP enabled on the domain controller,Medium,Limit to admin jump host; use NLA
+plc-crane,192.168.60.11,Plant,502,Modbus/TCP,Reachable from office network; protocol has no authentication,Critical,Segment plant; allow only engineering host
+hmi-plasma,192.168.60.12,Plant,5900,VNC,No authentication,Critical,Disable or require password through jump host with logging
+cnc-01,192.168.60.10,Plant,3389,RDP,Reachable from office network,High,Segment; vendor access via approved jump host
