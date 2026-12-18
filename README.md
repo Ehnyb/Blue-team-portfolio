@@ -1,6 +1,6 @@
 # Blue team portfolio
 
-Five labs follow a fictional steel fabricator through an identity review, a cloud risk assessment and a security investigation. All results are simulated.
+Five security labs follow a fictional steel fabricator through an identity review, a cloud risk assessment and a security investigation. All results are simulated.
 
 ## Which sign-in deserves attention first?
 
@@ -18,6 +18,26 @@ python3 scripts/auth_log_analyzer.py sample-data/auth.log
 ```
 
 Expect two bursts, one low-and-slow pattern and one alert for a successful sign-in after repeated failures. The alert counts prior failures by source IP across the file, so check account names and event order before drawing conclusions.
+
+## Rack handoff lab · Are two green lights enough?
+
+Both uplinks report **up**, but the simulated switch sees the same spine on both ports. The rack could lose both paths if that spine fails.
+
+Run [the offline checker](labs/rack_check.py) from the repository root with Python 3.9 or later.
+
+```sh
+python3 labs/rack_check.py
+```
+
+The sample intentionally exits with status 1 and prints:
+
+```text
+HOLD
+ - Eth50: observed spine-a, expected spine-b
+ - Eth50: observed 40G, expected 100G
+```
+
+In a local copy, change the second row of `SAMPLE` to `Link("Eth50", "up", "spine-b", 100)` and rerun. Expect `PASS` and exit status 0. Remove that row and the checker flags the missing observation. This exercise compares a snapshot with a plan. It doesn't test live failover.
 
 ## Explore the other labs
 
